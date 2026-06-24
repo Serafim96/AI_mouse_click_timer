@@ -8,8 +8,10 @@
       "Grep",
       "WebFetch",
       "WebSearch",
+      "Agent",
       "Edit(**)",
-      "Write(**)"
+      "Write(**)",
+      "NotebookEdit(**)"
     ],
     "ask": [
       "Bash(curl:*)",
