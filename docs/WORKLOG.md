@@ -64,3 +64,17 @@
 - Тесты (xUnit): `AppSettings`, `CountdownProgress`, `SeriesPlan`, `SettingsSerializer`,
   `SettingsFile` — **итого 37, все зелёные** (`dotnet test`).
 - Следующий шаг: Win32-слой в `MouseTimer.App` (хук мыши, SendInput, звук, вспышка).
+
+## 2026-06-24 — Win32-слой: инжекция клика и звук
+- Решение по захвату точки пересмотрено: вместо глобального хука `WH_MOUSE_LL` — полупрозрачный
+  полноэкранный оверлей (см. ADR-002). Проще, надёжнее, дружелюбнее к антивирусам.
+- `Native/MouseClicker.cs`: клик через `SetCursorPos` + `SendInput` (down+up атомарно),
+  поддержка Left/Right/Middle. Раскладка `INPUT` сведена к `MOUSEINPUT` (самый большой union).
+- `Native/Sound.cs`: системный звук «Asterisk» через `winmm.PlaySound` (async), запасной
+  `Beep` в фоне; ошибки звука не критичны.
+- csproj: `AssemblyName=MouseTimer` (итоговый `MouseTimer.exe`), `ApplicationHighDpiMode=PerMonitorV2`.
+- Проверка плумбинга в скретчпаде (вне репо): `INPUT`=40 байт (x64), `SetCursorPos(300,250)`
+  точен, `SendInput`→1, GetLastError=0. Механизм рабочий.
+- Сборка App — без ошибок/предупреждений. (Эти куски нативные — автотестами не покрываются,
+  проверка ручная/интеграционная — см. ADR-005.)
+- Следующий шаг: UI (главное окно, оверлей выбора точки, вспышка, оркестрация отсчёта).
