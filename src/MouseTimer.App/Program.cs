@@ -7,8 +7,6 @@
 //                           клика (SendInput), звук (winmm/Beep), полноэкранная
 //                           «вспышка», экранный отсчёт 3-2-1 с настраиваемым масштабом.
 //
-// ЗАГОТОВКА: сейчас открывается пустая форма по умолчанию. Реальный UI и логика
-// появятся после команды «старт».
 namespace MouseTimer.App;
 
 static class Program
@@ -17,9 +15,9 @@ static class Program
     [STAThread]
     static void Main()
     {
-        // Инициализация WinForms (в т.ч. настройки High-DPI — пригодятся для 4K).
+        // Инициализация WinForms (в т.ч. High-DPI Per-Monitor V2 из настроек проекта — для 4K).
         // См. https://aka.ms/applicationconfiguration
         ApplicationConfiguration.Initialize();
-        Application.Run(new Form1());
+        Application.Run(new MainForm());
     }
 }
