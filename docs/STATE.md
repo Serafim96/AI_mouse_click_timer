@@ -3,7 +3,7 @@
 > что в работе / что дальше. Подробности — в `WORKLOG.md` и `DECISIONS.md`.
 
 **Обновлено:** 2026-06-24
-**Фаза:** Скаффолдинг на C#/.NET 8 завершён. **Ожидание команды «старт»** на разработку кода.
+**Фаза:** Идёт разработка. **Слой `MouseTimer.Core` готов** (37 тестов зелёные). Следующее — Win32-слой в `App`.
 
 ## Решено (зафиксировано с пользователем)
 - Стек: **C# / WinForms / .NET 8** (`net8.0-windows`). Готовый продукт — **self-contained
@@ -21,15 +21,17 @@
 - [x] `README.md`, `Permissions.md`
 - [x] Журналы `docs/STATE.md` / `WORKLOG.md` / `DECISIONS.md`
 - [x] `.claude/settings.json` (правила доступа). **Заблокирован от изменений ассистентом** (deny на Task.md и сам settings.json).
-- [x] Solution `MouseTimer.sln` + 3 проекта: `Core` (логика), `App` (WinForms+Win32), `Tests` (xUnit) — каркас, без логики
+- [x] Solution `MouseTimer.sln` + 3 проекта: `Core` (логика), `App` (WinForms+Win32), `Tests` (xUnit)
+- [x] **`MouseTimer.Core`**: `AppSettings` (+`Normalize`/`Validate`), `ClickPoint`, `ClickButton`,
+      `CountdownProgress` (математика отсчёта), `SeriesPlan`, `SettingsSerializer`/`SettingsFile`. **37 тестов.**
 - [x] Коммиты по ходу
 
 ## В работе
-- (ничего — ждём команду «старт»)
+- Win32-слой в `MouseTimer.App` (хук мыши, SendInput, звук, вспышка).
 
 ## Дальше (план разработки)
-1. `MouseTimer.Core`: модель настроек (включая `digit_scale` и параметры серии), валидация,
-   машина обратного отсчёта → юнит-тесты (xUnit) → коммит.
+1. ✅ `MouseTimer.Core`: модель настроек (включая `digit_scale` и параметры серии), валидация,
+   машина обратного отсчёта → юнит-тесты (xUnit) → коммит. **СДЕЛАНО.**
 2. `MouseTimer.App` / Win32: хук `WH_MOUSE_LL` (захват точки + подавление клика), `SendInput`,
    звук, полноэкранная вспышка, DPI-aware отсчёт.
 3. `MouseTimer.App` / UI: окно, пресеты 3/5/10 + своё значение, экранный отсчёт, серия, `Esc`,

@@ -49,3 +49,18 @@
   не может; правки правил доступа — только пользователем вручную.
 - Обновил `Permissions.md` и `STATE.md` (статус «заблокирован»).
 - **Статус:** по-прежнему жду команду «старт».
+
+## 2026-06-24 — СТАРТ. Реализован слой MouseTimer.Core (логика + тесты)
+- Получил команду «старт». Пользователь предупредил: лишних вопросов про команды не задавать.
+- Реализовал чистую логику в `MouseTimer.Core` (без Windows API, всё тестируемо):
+  * `ClickPoint` (record struct), `ClickButton` (enum Left/Right/Middle);
+  * `AppSettings` — модель настроек (таймер, `DigitScale`, серия, звук/вспышка, точка) с
+    `Normalize()` (клампинг + защита от NaN/Inf/битого enum) и `Validate()` (сообщения);
+  * `CountdownProgress` — чистая математика отсчёта (ceil остатка → цифра 3/2/1/0), без реального
+    таймера, чтобы тестировать без ожидания;
+  * `SeriesPlan` — смещения кликов в серии;
+  * `SettingsSerializer` (JSON ↔ строка, enum как текст, устойчивость к мусору) и
+    `SettingsFile` (load/save на диск, не падает при отсутствии/недоступности файла).
+- Тесты (xUnit): `AppSettings`, `CountdownProgress`, `SeriesPlan`, `SettingsSerializer`,
+  `SettingsFile` — **итого 37, все зелёные** (`dotnet test`).
+- Следующий шаг: Win32-слой в `MouseTimer.App` (хук мыши, SendInput, звук, вспышка).
