@@ -1,0 +1,23 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# --- Сборка standalone .exe (PyInstaller) ---
+build/
+dist/
+*.spec
+
+# --- Локальные пользовательские настройки приложения ---
+# Хранит последнюю точку клика, таймер, масштаб цифр и т.п. — это runtime-состояние
+# конкретной машины, в репозиторий не попадает.
+config.json
+
+# --- Прочее ---
+*.log
+.pytest_cache/
+.DS_Store
+Thumbs.db
