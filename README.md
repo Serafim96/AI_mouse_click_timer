@@ -17,32 +17,42 @@
 - **Запоминание** последней точки, таймера и масштаба между запусками.
 - **Режим серии**: несколько кликов подряд с заданным интервалом.
 
-## Требования
-- Windows 10/11.
-- Python 3.x (разрабатывается на 3.13). **Сторонних зависимостей нет** — только
-  стандартная библиотека (`ctypes`, `tkinter`, `winsound`, `unittest`).
+## Стек
+- **C# / WinForms**, **.NET 8** (`net8.0-windows`).
+- Сторонних NuGet-пакетов в приложении нет — только базовая библиотека .NET и P/Invoke к Win32
+  (`SetWindowsHookEx`, `SendInput` и т.п.). В тестах используется **xUnit**.
+- Готовый продукт — **self-contained single-file `.exe`**: один независимый файл, которому не
+  нужен установленный на машине рантайм.
 
-## Запуск
+## Требования для разработки
+- Windows 10/11, **.NET 8 SDK** (`winget install Microsoft.DotNet.SDK.8`).
+
+## Сборка и запуск
 ```
-python -m mouse_timer
+dotnet build MouseTimer.sln
+dotnet run --project src/MouseTimer.App
 ```
 
 ## Тесты
 ```
-python -m unittest discover -s tests -v
+dotnet test MouseTimer.sln
 ```
 
-## Структура
-- `mouse_timer/core/`   — чистая логика (таймер, настройки, валидация). Покрыта тестами.
-- `mouse_timer/native/` — слой Windows API через `ctypes` (хук мыши, инжекция клика, звук, вспышка).
-- `mouse_timer/ui/`     — окно (`tkinter`), связывает слои воедино.
-- `tests/`              — юнит-тесты на `core`.
-- `docs/`               — журнал работы: `STATE.md` (читать первым), `WORKLOG.md`, `DECISIONS.md`.
-- `Permissions.md`      — политика доступа для ИИ-ассистента.
+## Сборка готового .exe (self-contained, один файл)
+```
+dotnet publish src/MouseTimer.App -c Release -r win-x64 --self-contained true ^
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+```
+Результат — `src/MouseTimer.App/bin/Release/net8.0-windows/win-x64/publish/MouseTimer.App.exe`.
+> Примечание: первая такая публикация докачивает из NuGet рантайм-паки для `win-x64`
+> (один раз). Это скачивание из интернета — выполняется по согласованию.
 
-## Сборка .exe (опционально, позже)
-Standalone-`.exe` собирается через PyInstaller. Это требует разового скачивания пакета,
-поэтому делается отдельно и по согласованию (см. `Permissions.md`, правило 4.2).
+## Структура
+- `src/MouseTimer.Core/`  — чистая логика (таймер, настройки, валидация). Покрыта тестами.
+- `src/MouseTimer.App/`   — WinForms-приложение + слой Win32 (хук мыши, инжекция клика, звук, вспышка).
+- `tests/MouseTimer.Tests/` — юнит-тесты (xUnit) на `Core`.
+- `docs/`                 — журнал работы: `STATE.md` (читать первым), `WORKLOG.md`, `DECISIONS.md`.
+- `Permissions.md`        — политика доступа для ИИ-ассистента.
 
 ## Статус
 В разработке. Архитектурные решения и их обоснование — в [`docs/DECISIONS.md`](docs/DECISIONS.md).

@@ -1,5 +1,7 @@
 # Нормализация переводов строк: в репозитории — LF, в рабочей копии — как у ОС.
 * text=auto
-*.py  text
-*.md  text
-*.json text
+*.cs      text
+*.csproj  text
+*.sln     text
+*.md      text
+*.json    text

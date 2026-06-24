@@ -1,23 +1,23 @@
-# --- Python ---
-__pycache__/
-*.py[cod]
-*$py.class
-.venv/
-venv/
-env/
+# --- Сборка .NET ---
+bin/
+obj/
+# Результат публикации (готовый self-contained .exe)
+publish/
+[Pp]ublish/
 
-# --- Сборка standalone .exe (PyInstaller) ---
-build/
-dist/
-*.spec
+# --- Файлы IDE / пользовательские ---
+.vs/
+.idea/
+# Локальные настройки VS, напр. MouseTimer.App.csproj.user
+*.user
+*.suo
 
 # --- Локальные пользовательские настройки приложения ---
-# Хранит последнюю точку клика, таймер, масштаб цифр и т.п. — это runtime-состояние
+# Хранит последнюю точку клика, таймер, масштаб цифр и т.п. — runtime-состояние
 # конкретной машины, в репозиторий не попадает.
 config.json
 
 # --- Прочее ---
 *.log
-.pytest_cache/
 .DS_Store
 Thumbs.db
