@@ -27,7 +27,9 @@
     ],
     "deny": [
       "Edit(Task.md)",
-      "Write(Task.md)"
+      "Write(Task.md)",
+      "Edit(.claude/settings.json)",
+      "Write(.claude/settings.json)"
     ]
   }
 }

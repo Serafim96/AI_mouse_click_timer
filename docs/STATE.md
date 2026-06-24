@@ -20,7 +20,7 @@
 - [x] git-репозиторий (ветка `main`), `.gitignore` (.NET), `.gitattributes`
 - [x] `README.md`, `Permissions.md`
 - [x] Журналы `docs/STATE.md` / `WORKLOG.md` / `DECISIONS.md`
-- [x] `.claude/settings.json` (правила доступа). **Self-lock settings.json НЕ применён** — ждёт финала.
+- [x] `.claude/settings.json` (правила доступа). **Заблокирован от изменений ассистентом** (deny на Task.md и сам settings.json).
 - [x] Solution `MouseTimer.sln` + 3 проекта: `Core` (логика), `App` (WinForms+Win32), `Tests` (xUnit) — каркас, без логики
 - [x] Коммиты по ходу
 
@@ -35,8 +35,8 @@
 3. `MouseTimer.App` / UI: окно, пресеты 3/5/10 + своё значение, экранный отсчёт, серия, `Esc`,
    поле масштаба цифр; сохранение/загрузка `config.json`.
 4. Прогон `dotnet test` + локальные коммиты после каждого значимого шага.
-5. Финал: lock `settings.json`, сборка self-contained `.exe` (докачка рантайм-паков —
-   с подтверждением), пуш на GitHub.
+5. Финал: сборка self-contained `.exe` (докачка рантайм-паков — с подтверждением),
+   пуш на GitHub. (Блокировка `settings.json` уже выполнена.)
 
 ## Открытые вопросы к пользователю (на потом)
 - URL GitHub-репозитория + приватный/публичный (нужно на финальном пуше).
