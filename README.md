@@ -41,9 +41,13 @@ dotnet test MouseTimer.sln
 ## Сборка готового .exe (self-contained, один файл)
 ```
 dotnet publish src/MouseTimer.App -c Release -r win-x64 --self-contained true ^
-  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true ^
+  -p:EnableCompressionInSingleFile=true
 ```
-Результат — `src/MouseTimer.App/bin/Release/net8.0-windows/win-x64/publish/MouseTimer.App.exe`.
+Результат — один файл `MouseTimer.exe` (~68 МБ) в
+`src/MouseTimer.App/bin/Release/net8.0-windows/win-x64/publish/`.
+Это **полностью самостоятельный** файл: работает на любой Windows x64 без установленного
+.NET — можно копировать куда угодно.
 > Примечание: первая такая публикация докачивает из NuGet рантайм-паки для `win-x64`
 > (один раз). Это скачивание из интернета — выполняется по согласованию.
 

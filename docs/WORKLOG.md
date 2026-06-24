@@ -96,3 +96,18 @@
   (запускал на 3 сек через Start-Process, процесс жив → закрыл).
 - ОСТАЁТСЯ: интерактивная проверка живого сценария с реальным кликом (нельзя автоматизировать
   без GUI-взаимодействия) — предложено пользователю.
+
+## 2026-06-24 — Self-contained single-file .exe
+- Пользователь скопировал `.exe` из bin на рабочий стол — не запустился. Причина: обычная
+  сборка даёт framework-dependent apphost, которому нужны соседние DLL + установленный рантайм.
+- Проверил кэш: runtime-паки win-x64 не закэшированы → нужна докачка. Пользователь выбрал
+  вариант **self-contained, один файл** (подтвердил скачивание).
+- Опубликовал: `dotnet publish -c Release -r win-x64 --self-contained -p:PublishSingleFile
+  -p:IncludeNativeLibrariesForSelfExtract -p:EnableCompressionInSingleFile`. Докачаны рантайм-паки
+  (Microsoft.NETCore.App.Runtime.win-x64, Microsoft.WindowsDesktop.App.Runtime.win-x64).
+- Результат: один файл **MouseTimer.exe ~68 МБ**. Проверка: скопировал ТОЛЬКО exe в пустую
+  temp-папку и запустил — работает в одиночку (настоящий self-contained).
+- Скопировал готовый exe в `dist\MouseTimer.exe` для удобства; `dist/` добавлен в `.gitignore`
+  (большой бинарь в git не коммитим). README обновлён (команда сборки + флаг компрессии).
+- ОСТАЁТСЯ: интерактивная проверка сценария пользователем; затем пуш на GitHub (exe — отдельно,
+  напр. как Release-ассет; обсудить).
